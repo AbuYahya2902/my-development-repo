@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DOM Selection Methods</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        line-height: 1.6;
+      }
+      button {
+        margin: 4px;
+        padding: 6px 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="main-heading">Main Heading</h1>
+
+    <p class="text">First paragraph</p>
+    <p class="text">Second paragraph</p>
+    <p id="third-paragraph">Third paragraph, no class</p>
+    <div id="new-paragraph-container"></div>
+
+    <hr />
+
+    <!-- <button onclick="useGetElementById()">getElementById</button> -->
+    <button id="button1">getElementById</button>
+    <button onclick="useGetElementsByClassName()">
+      getElementsByClassName
+    </button>
+    <button onclick="useGetElementsByTagName()">getElementsByTagName</button>
+    <button onclick="useQuerySelector()">querySelector</button>
+    <button onclick="useQuerySelectorAll()">querySelectorAll</button>
+
+    <hr />
+    <button onclick="useManipulateParagraph()">Manipulate paragraph</button>
+    <button onclick="useAddHoverEvents()">Add hover events</button>
+    <button onclick="useCreateParagraph()">Create new paragraph</button>
+    <button onclick="useRemoveParagraph()">Remove new paragraph</button>
+    <script src="./JS/demoMethods.js"></script>
+  </body>
+</html>

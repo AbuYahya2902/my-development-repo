@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DOM Selection Methods — Full Example</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 700px; margin: 40px auto; line-height: 1.5; }
+  h1 { font-size: 1.4rem; }
+  section { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+  section h2 { margin-top: 0; font-size: 1.05rem; }
+  .highlight { background: yellow; }
+  .card { background: #f4f4f4; padding: 8px; margin: 4px 0; border-radius: 4px; }
+  #output { font-family: monospace; white-space: pre-wrap; background: #111; color: #0f0; padding: 12px; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<h1>DOM Selection Methods — Live Demo</h1>
+<p>Open the browser console (F12) or check the output box below to see results.</p>
+
+<!-- Sample content used by all the selector examples -->
+<section>
+  <h2 id="header">This is the header (id="header")</h2>
+
+  <p class="highlight">First highlighted paragraph (class="highlight")</p>
+  <p class="highlight">Second highlighted paragraph (class="highlight")</p>
+  <p>A plain paragraph, no class</p>
+
+  <div class="card">Card 1</div>
+  <div class="card">Card 2</div>
+  <div class="card">Card 3</div>
+</section>
+
+<button id="runBtn">Run all examples</button>
+
+<pre id="output"></pre>
+
+<script>
+  const output = document.getElementById("output");
+
+  function log(label, value) {
+    output.textContent += `${label}\n${value}\n\n`;
+  }
+
+  document.getElementById("runBtn").addEventListener("click", () => {
+    output.textContent = ""; // clear previous output
+
+    // 1. getElementById — returns a single element
+    const header = document.getElementById("header");
+    header.style.color = "blue";
+    log("getElementById('header') ->", header.textContent);
+
+    // 2. getElementsByClassName — returns a live HTMLCollection
+    const highlights = document.getElementsByClassName("highlight");
+    log("getElementsByClassName('highlight') -> count:", highlights.length);
+    // Convert to a real array to use forEach
+    Array.from(highlights).forEach((el, i) => {
+      el.style.fontWeight = "bold";
+      log(`  highlight[${i}]:`, el.textContent);
+    });
+
+    // 3. getElementsByTagName — returns a live HTMLCollection
+    const cards = document.getElementsByTagName("div");
+    log("getElementsByTagName('div') -> count:", cards.length);
+    Array.from(cards).forEach((el, i) => {
+      log(`  div[${i}]:`, el.textContent);
+    });
+
+    // 4. querySelector — returns the FIRST match for a CSS selector
+    const firstHighlight = document.querySelector(".highlight");
+    firstHighlight.style.textDecoration = "underline";
+    log("querySelector('.highlight') -> first match:", firstHighlight.textContent);
+
+    // 5. querySelectorAll — returns a static NodeList of ALL matches
+    const allCards = document.querySelectorAll(".card");
+    log("querySelectorAll('.card') -> count:", allCards.length);
+    // NodeList supports forEach natively, no conversion needed
+    allCards.forEach((el, i) => {
+      el.style.border = "2px solid green";
+      log(`  card[${i}]:`, el.textContent);
+    });
+  });
+</script>
+
+</body>
+</html>
